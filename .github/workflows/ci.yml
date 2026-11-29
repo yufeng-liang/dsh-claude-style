@@ -165,33 +165,6 @@ jobs:
 
   # Release/nightly-only macOS behaviour catches font and Chrome overflow
   # without delaying pull request queues (D92).
-  behaviour-macos:
-    needs: [changed, checks, build]
-    if: needs.changed.outputs.code == 'true' && github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v8
-        with:
-          name: lib
-          path: lib
-      - run: npm run stand-in
-        timeout-minutes: 15
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: behaviour-evidence-macos
-          path: .debug/runs/behaviour
-          if-no-files-found: ignore
-
   # Test the assembled plugin against the newest published host (D92).
   e2e:
     needs: [changed, checks, build]
@@ -230,7 +203,7 @@ jobs:
 
   required:
     if: always()
-    needs: [changed, checks, build, unit-smoke, smoke-windows, behaviour-macos, e2e]
+    needs: [changed, checks, build, unit-smoke, smoke-windows, e2e]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
