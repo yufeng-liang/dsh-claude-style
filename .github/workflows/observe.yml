@@ -79,6 +79,7 @@ jobs:
         run: node packages/testing/stand-in.mjs --quick
         timeout-minutes: 45
       - uses: actions/upload-artifact@v7
+        retention-days: 7
         if: always()
         with:
           name: observe-behaviour
