@@ -100,6 +100,7 @@ jobs:
       - run: npm run build
         timeout-minutes: 15
       - uses: actions/upload-artifact@v7
+        retention-days: 7
         with:
           name: lib
           path: lib
@@ -134,6 +135,7 @@ jobs:
         if: github.event_name == 'push'
         timeout-minutes: 45
       - uses: actions/upload-artifact@v7
+        retention-days: 7
         if: failure()
         with:
           name: behaviour-evidence-linux
@@ -195,6 +197,7 @@ jobs:
       - run: node packages/testing/e2e.mjs --shard ${{ matrix.shard }}:4
         timeout-minutes: 25
       - uses: actions/upload-artifact@v7
+        retention-days: 7
         if: always()
         with:
           name: e2e-traces-${{ matrix.shard }}
