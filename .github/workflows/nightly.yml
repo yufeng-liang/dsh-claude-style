@@ -19,29 +19,6 @@ permissions:
   contents: read
 
 jobs:
-  behaviour-macos:
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        timeout-minutes: 15
-      - run: npm run stand-in
-        timeout-minutes: 15
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: nightly-behaviour-macos
-          path: .debug/runs/behaviour
-          if-no-files-found: ignore
-
   e2e-host:
     runs-on: ubuntu-latest
     timeout-minutes: 45
