@@ -105,7 +105,6 @@ jobs:
           name: lib
           path: lib
           if-no-files-found: error
-
   unit-smoke:
     needs: [changed, checks, build]
     if: needs.changed.outputs.code == 'true'
@@ -141,7 +140,6 @@ jobs:
           name: behaviour-evidence-linux
           path: .debug/runs/behaviour
           if-no-files-found: ignore
-
   # Windows exercises host filesystem behavior only; page behavior is covered
   # on Linux and macOS.
   smoke-windows:
@@ -203,7 +201,6 @@ jobs:
           name: e2e-traces-${{ matrix.shard }}
           path: .debug/runs/e2e/out
           if-no-files-found: ignore
-
   required:
     if: always()
     needs: [changed, checks, build, unit-smoke, smoke-windows, e2e]
