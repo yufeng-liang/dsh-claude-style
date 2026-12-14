@@ -40,9 +40,9 @@ jobs:
       - run: node packages/testing/e2e.mjs
         timeout-minutes: 35
       - uses: actions/upload-artifact@v7
-        retention-days: 7
         if: always()
         with:
           name: nightly-e2e-traces
           path: .debug/runs/e2e/out
           if-no-files-found: ignore
+          retention-days: 7

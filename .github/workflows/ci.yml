@@ -100,11 +100,11 @@ jobs:
       - run: npm run build
         timeout-minutes: 15
       - uses: actions/upload-artifact@v7
-        retention-days: 7
         with:
           name: lib
           path: lib
           if-no-files-found: error
+          retention-days: 7
   unit-smoke:
     needs: [changed, checks, build]
     if: needs.changed.outputs.code == 'true'
@@ -134,12 +134,12 @@ jobs:
         if: github.event_name == 'push'
         timeout-minutes: 45
       - uses: actions/upload-artifact@v7
-        retention-days: 7
         if: failure()
         with:
           name: behaviour-evidence-linux
           path: .debug/runs/behaviour
           if-no-files-found: ignore
+          retention-days: 7
   # Windows exercises host filesystem behavior only; page behavior is covered
   # on Linux and macOS.
   smoke-windows:
@@ -195,12 +195,12 @@ jobs:
       - run: node packages/testing/e2e.mjs --shard ${{ matrix.shard }}:4
         timeout-minutes: 25
       - uses: actions/upload-artifact@v7
-        retention-days: 7
         if: always()
         with:
           name: e2e-traces-${{ matrix.shard }}
           path: .debug/runs/e2e/out
           if-no-files-found: ignore
+          retention-days: 7
   required:
     if: always()
     needs: [changed, checks, build, unit-smoke, smoke-windows, e2e]
